@@ -30,14 +30,14 @@ export const BALL_RADIUS = 9;
 export const SPEED_OUTFIELD = 230;
 export const SPEED_SPRINT = 330;
 export const SPEED_GK = 200;
-export const SPEED_GK_DIVE = 360;
-export const GK_DIVE_TRIGGER_DIST = 260;
+export const SPEED_GK_DIVE = 300;
+export const GK_DIVE_TRIGGER_DIST = 210;
 
 export const STAMINA_MAX = 100;
 export const STAMINA_DRAIN = 34;
 export const STAMINA_REGEN = 22;
 
-export const SHOT_SPEED = 620;
+export const SHOT_SPEED = 720;
 export const PASS_SPEED = 520;
 export const INTERCEPT_RADIUS = 26;
 export const STEAL_COOLDOWN = 0.6;
