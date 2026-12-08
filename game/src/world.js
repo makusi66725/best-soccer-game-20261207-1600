@@ -226,7 +226,7 @@ export function createWorld(random) {
 
   function spawnGoalBurst(x, y, teamId) {
     const color = TEAMS[teamId].color;
-    for (let i = 0; i < 28; i += 1) {
+    for (let i = 0; i < 60; i += 1) {
       const ang = random() * Math.PI * 2;
       const spd = 70 + random() * 210;
       state.particles.push({
@@ -308,8 +308,8 @@ export function createWorld(random) {
     const oppTeam = teamId === TEAM_GARUDA ? TEAM_BULAN : TEAM_GARUDA;
     const oppGk = state.players[oppTeam * 5];
     const goalX = teamId === TEAM_GARUDA ? COURT.right + 12 : COURT.left - 12;
-    const farCornerY = oppGk.y < COURT.centerY ? COURT.centerY + 46 : COURT.centerY - 46;
-    const jitter = (random() - 0.5) * 18;
+    const farCornerY = oppGk.y < COURT.centerY ? COURT.centerY + 56 : COURT.centerY - 56;
+    const jitter = (random() - 0.5) * 12;
     return { x: goalX, y: clamp(farCornerY + jitter, COURT.goalTop + 14, COURT.goalBottom - 14) };
   }
 
@@ -434,7 +434,7 @@ export function createWorld(random) {
       // Shoot if in good range
       if (distToGoal < 330 && player.x < COURT.centerX - 110) {
         const garudaGk = state.players[0];
-        const aimY = garudaGk.y < COURT.centerY ? COURT.centerY + 46 : COURT.centerY - 46;
+        const aimY = garudaGk.y < COURT.centerY ? COURT.centerY + 56 : COURT.centerY - 56;
         kickShot(player, goalX - 10, aimY + (random() - 0.5) * 20);
         return EVENT_KICK;
       }
@@ -680,7 +680,7 @@ export function createWorld(random) {
 
     if (catcher) {
       // GK parry chance on rocket corner shots
-      if (catcher.role === 'GK' && speed > 550 && catcher.team !== ball.lastTouchTeam && random() < 0.25) {
+      if (catcher.role === 'GK' && speed > 550 && catcher.team !== ball.lastTouchTeam && random() < 0.12) {
         ball.vx = TEAMS[catcher.team].attackDir * 240;
         ball.vy = (random() - 0.5) * 260;
         ball.isPass = false;
