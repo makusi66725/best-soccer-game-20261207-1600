@@ -4,6 +4,7 @@ import {
   BALL_RADIUS,
   COURT,
   FONT,
+  GOAL_BANNER_SECONDS,
   PALETTE,
   PLAYER_RADIUS,
   STAMINA_MAX,
@@ -585,7 +586,7 @@ export function createRenderer(canvas) {
 
     ctx.font = `800 24px ${FONT}`;
     ctx.fillStyle = team.accent;
-    ctx.fillText(`${state.goalBanner.scorerName.toUpperCase()}  •  ${team.name}`, VIEW.width / 2, y + 126);
+    ctx.fillText(`${state.goalBanner.scorerName.toUpperCase()}  •  ${team.name}  —  ${state.score[0]} : ${state.score[1]}`, VIEW.width / 2, y + 126);
   }
 
   function drawOverlay(screen, state) {
@@ -690,7 +691,16 @@ export function createRenderer(canvas) {
     ctx.fillStyle = PALETTE.letterbox;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
+    // Deterministic goal-celebration screen shake: decays with the goal banner
+    // timer, driven by timeElapsed (no Math.random) so ?shot=goal stays
+    // reproducible. World layers shake; HUD, banner and overlays do not.
+    const shakeMag = state.goalBanner.active
+      ? 7 * Math.max(0, state.goalBanner.timer / GOAL_BANNER_SECONDS)
+      : 0;
+    const shakeX = Math.sin(state.timeElapsed * 47) * shakeMag;
+    const shakeY = Math.cos(state.timeElapsed * 39) * shakeMag;
+
+    ctx.setTransform(view.scale, 0, 0, view.scale, view.x + shakeX * view.scale, view.y + shakeY * view.scale);
     drawSkyAndCity();
     drawFloodlights();
     drawCrowd(state);
@@ -700,6 +710,7 @@ export function createRenderer(canvas) {
     drawParticles(state);
     drawPlayers(state);
     drawBall(state);
+    ctx.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
     drawHud(state);
     drawGoalBanner(state);
     drawOverlay(screen, state);
